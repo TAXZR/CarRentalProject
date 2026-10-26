@@ -1,13 +1,5 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package carrentalproject;
 
-/**
- *
- * @author Talal Al-Shehri
- */
-public class SUV {
+public class SUV extends Car{
     
 }
