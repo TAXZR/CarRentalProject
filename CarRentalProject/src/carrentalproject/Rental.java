@@ -10,4 +10,16 @@ package carrentalproject;
  */
 public class Rental {
     
+    //المتغيرات
+    private Car car;
+    private Customer customer;
+    private int days;
+    private double price;
+    private static int rentll;
+    
+    // الدوال:
+    
+    
+    //الكونستركتر:
+    pub
 }
