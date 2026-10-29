@@ -21,5 +21,8 @@ public class Rental {
     
     
     //الكونستركتر:
-    pub
+    public rental (){
+    this.days=1;
+    this.price=100;
+    }
 }
