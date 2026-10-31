@@ -20,9 +20,38 @@ public class Rental {
     // الدوال:
     
     
-    //الكونستركتر:
-    public rental (){
+    //الديفولت كونستركتر
+    public Rental (){
     this.days=1;
     this.price=100;
+    this.car=Sedan;
+    this.customer="NoOne";
     }
+    
+    //السيت كونستركتر
+    public Rental(Car car,Customer customer,int days,double price){
+    this.car=car;
+    this.customer=customer;
+    this.days=days;
+    this.price=price;
+    }
+    
+    // القيت
+    public void getDays(int days){
+    this.days=days;
+    }
+    
+    public void getPrice(double price){
+    this.price=price;
+    
+    public void getCar(Car car){
+    this.car=car;
+    }
+    
+    public void getCustomer(Customer customer){
+    this.customer=customer;
+    }
+    
+    
+  
 }
