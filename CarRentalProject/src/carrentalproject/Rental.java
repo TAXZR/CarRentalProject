@@ -15,7 +15,7 @@ public class Rental {
     private Customer customer;
     private int days;
     private double price;
-    private static int rentll;
+    private static int totalRentals = 0;
     
     // الدوال:
     
@@ -24,8 +24,9 @@ public class Rental {
     public Rental (){
     this.days=1;
     this.price=100;
-    this.car=Sedan;
+    this.car="SUV";
     this.customer="NoOne";
+    totalRentals++;
     }
     
     //السيت كونستركتر
@@ -34,6 +35,7 @@ public class Rental {
     this.customer=customer;
     this.days=days;
     this.price=price;
+    totalRentals++;
     }
     
     // القيت
@@ -51,6 +53,14 @@ public class Rental {
     public void getCustomer(Customer customer){
     this.customer=customer;
     }
+    
+    public double cost (int days,double rentalCost){
+        return days*rentalCost;
+    }
+    
+    public static int getTotalRentals() {
+    return totalRentals;
+}
     
     
   
