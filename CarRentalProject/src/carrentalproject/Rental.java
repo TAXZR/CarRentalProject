@@ -8,7 +8,6 @@ package carrentalproject;
  *
  * @author Talal Al-Shehri
  */
-كذا ؟
 public class Rental {
 
     //المتغيرات
