@@ -1,13 +1,26 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package carrentalproject;
 
-/**
- *
- * @author Talal Al-Shehri
- */
-public class LuxuryCar {
+public class LuxuryCar extends Car{
+    private int horsepower;
     
+    public LuxuryCar(String carID, String model, int horsepower)
+    {
+        super(carID , model);
+        setHorsePower(horsepower);
+    }
+    
+    public void setHorsePower(int horsepower)
+    {
+        if (horsepower <= 0) {
+            throw new IllegalArgumentException("Invalid Horse Power Number.");
+        }
+        this.horsepower = horsepower;
+    }
+    public int getHorsePower(){return horsepower;}
+    
+    @Override
+    public double rentalCost()
+    {
+        return 289.5;
+    }
 }
