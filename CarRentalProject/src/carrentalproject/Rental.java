@@ -8,60 +8,61 @@ package carrentalproject;
  *
  * @author Talal Al-Shehri
  */
+كذا ؟
 public class Rental {
-    
+
     //المتغيرات
     private Car car;
     private Customer customer;
     private int days;
-    private double price;
     private static int totalRentals = 0;
-    
-    // الدوال:
-    
-    
-    //الديفولت كونستركتر
-    public Rental (){
-    this.days=1;
-    this.price=100;
-    this.car="SUV";
-    this.customer="NoOne";
-    totalRentals++;
+
+    //الدوال:
+
+    //الكونستركتر
+    public Rental(Car car, Customer customer, int days) {
+        if (car == null || customer == null || days <= 0) {
+            throw new IllegalArgumentException("Invalid rental information");
+        }
+
+        this.car = car;
+        this.customer = customer;
+        this.days = days;
+        totalRentals++;
     }
-    
-    //السيت كونستركتر
-    public Rental(Car car,Customer customer,int days,double price){
-    this.car=car;
-    this.customer=customer;
-    this.days=days;
-    this.price=price;
-    totalRentals++;
+
+    //السيت و القيت
+    public int getDays() {
+        return days;
     }
-    
-    // القيت
-    public void getDays(int days){
-    this.days=days;
+
+    public void setDays(int days) {
+        if (days > 0) {
+            this.days = days;
+        }
     }
-    
-    public void getPrice(double price){
-    this.price=price;
-    
-    public void getCar(Car car){
-    this.car=car;
+
+    public Car getCar() {
+        return car;
     }
-    
-    public void getCustomer(Customer customer){
-    this.customer=customer;
+
+    public Customer getCustomer() {
+        return customer;
     }
-    
-    public double cost (int days,double rentalCost){
-        return days*rentalCost;
+
+    //حساب تكلفه التأجير
+    public double calculateCost() {
+    double total = days * car.rentalCost(); 
+    if (days >= 7) {
+        total *= 0.9;
     }
-    
+    return total;
+
+    }
+
+    //دالة الستاتك
     public static int getTotalRentals() {
-    return totalRentals;
-}
-    
-    
-  
+        return totalRentals;
+    }
+
 }
