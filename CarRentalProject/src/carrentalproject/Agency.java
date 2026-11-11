@@ -9,5 +9,12 @@ package carrentalproject;
  * @author Talal Al-Shehri
  */
 public class Agency {
-    
+    private String name;
+    private Car[] cars;
+    private Customer[]customer;
+    private Rental[]rental;
+    private int carCount;
+    private int customerCount;
+    private int rentalCount;
+    private static int totalRrntals;
 }
