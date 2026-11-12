@@ -1,24 +1,29 @@
 package carrentalproject;
 
  public class Customer {
-    private String customerId;
+    private String customerID;
     private String name;
     private int age;
     private String phoneNumber;
 
     public Customer(String customerId, String name, int age, String phoneNumber) {
-        setCustomerId(customerId);
+        setCustomerID(customerId);
         setName(name);
         setAge(age);
         setPhoneNumber(phoneNumber);
     }
 
-    public String getCustomerId() {
-        return customerId;
+    public String getCustomerID() {
+        return customerID;
     }
 
-    public void setCustomerId(String customerId) {
-        this.customerId = customerId;
+    public void setCustomerID(String customerID) {
+        if (customerID == null || !customerID.matches("\\d+"))
+            {
+                throw new IllegalArgumentException("Invalid , Just Type Numbers.");
+            }
+            this.customerID = customerID;
+            
     }
 
     public String getName() {
@@ -26,10 +31,10 @@ package carrentalproject;
     }
 
     public void setName(String name) {
-        if (name.matches("[A-Za-z ]+")) {
-            this.name = name;
+        if (name == null || name.trim().isEmpty() || !name.matches("[A-Za-z ]+")) {
+            throw new IllegalArgumentException("Invalid Name");
         } else {
-            throw new IllegalArgumentException("Invalid name");
+            this.name = name;
         }
     }
 
@@ -50,14 +55,15 @@ package carrentalproject;
     }
 
     public void setPhoneNumber(String phoneNumber) {
-        if (phoneNumber.matches("05\\d{8}")) {
-            this.phoneNumber = phoneNumber;
+        if (phoneNumber == null || !phoneNumber.matches("05\\d{8}")) {
+            throw new IllegalArgumentException("Invalid Phone Number");
         } else {
-            throw new IllegalArgumentException("Invalid phone number");
+            this.phoneNumber = phoneNumber;
         }
     }
 
+    @Override
     public String toString() {
-        return "ID: " + customerId + ", Name: " + name + ", Age: " + age + ", Phone: " + phoneNumber;
+        return ("ID: " + customerID + ", Name: " + name + ", Age: " + age + ", Phone: " + phoneNumber);
     }
 }
