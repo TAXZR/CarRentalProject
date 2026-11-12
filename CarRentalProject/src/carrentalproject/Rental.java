@@ -73,14 +73,14 @@ public class Rental {
     public String toString() {
         return "Rental ID: " + rentalId
                 + ", Customer: " + customer.getName()
-                + ", Car: " + car.getId()
+                + ", Car: " + car.getCarID()
                 + ", Days: " + days
                 + ", Cost: " + calculateCost();
     }
 
     //للحفظ في الملف
     public String toFileString() {
-        return rentalId + "," + car.getId() + "," + customer.getId() + "," + days;
+        return rentalId + "," + car.getCarID() + "," + customer.getCustomerId() + "," + days;
     }
 
     //دالة الستاتك
