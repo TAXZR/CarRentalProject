@@ -80,7 +80,7 @@ public class Rental {
 
     //للحفظ في الملف
     public String toFileString() {
-        return rentalId + "," + car.getCarID() + "," + customer.getCustomerId() + "," + days;
+        return rentalId + "," + car.getCarID() + "," + customer.getCustomerID() + "," + days;
     }
 
     //دالة الستاتك
