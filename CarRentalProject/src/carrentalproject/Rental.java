@@ -85,7 +85,7 @@ public class Rental {
 
     //دالة الستاتك
     public static int getTotalRentals() {
-        return totalRentals;
+        return totalRentals;  
     }
 
 }
