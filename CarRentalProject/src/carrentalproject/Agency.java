@@ -9,7 +9,8 @@ package carrentalproject;
  * @author Talal Al-Shehri
  */
 public class Agency {
-    private String name;
+    //المتغيرات
+    private static final String name = "TU CarRintal";
     private Car[] cars;
     private Customer[]customer;
     private Rental[]rental;
@@ -17,4 +18,13 @@ public class Agency {
     private int customerCount;
     private int rentalCount;
     private static int totalRrntals;
+    
+    //الكونستركتر
+    public Agency (int capacity){
+       if (capacity>0)
+           throw new 
+        
+    }
+    
+    
 }
