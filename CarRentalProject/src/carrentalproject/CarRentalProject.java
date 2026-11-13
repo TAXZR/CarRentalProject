@@ -6,7 +6,7 @@ public class CarRentalProject {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
         int choice = -1;
-        Agency agency = new Agency("Tabuk Car Rental", 100, 100, 100);
+        Agency agency = new Agency(100);
         
         while(choice != 0)
         {
