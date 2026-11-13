@@ -36,9 +36,9 @@ public class Agency {
    
    // البحث عن السياره
    public Car searchCarByID (String id){
-    for (Car car : cars) {
-        if (car.getCarID().equals(id)){
-        return car;
+    for (int i = 0; i < carCount; i++){
+        if (cars[i].getCarID().equals(id)){
+        return cars[i];
         }
    }
       return null;
@@ -46,9 +46,9 @@ public class Agency {
     
    // البحث عن العميل 
     public Customer searchCustomerByID (String id){
-    for (Customer customers : customers) {
-        if (customers.getCustomerId().equals(id)){
-        return customers;
+    for (int i = 0; i < customerCount; i++){
+        if (customers[i].getCustomerId().equals(id)){
+        return customers[i];
         }
    }
       return null;
@@ -92,6 +92,36 @@ public class Agency {
     customerCount++;
 
     return true;
+}
+    
+    public void searchCarByModel(String model) {
+    boolean found = false;
+
+    for (int i = 0; i < carCount; i++) {
+        if (cars[i].getModel().equalsIgnoreCase(model)) {
+            System.out.println(cars[i]);
+            found = true;
+        }
+    }
+
+    if (!found) {
+        System.out.println("No cars found with this model.");
+    }
+}
+    
+    public void searchCustomerByName(String name) {
+    boolean found = false;
+
+    for (int i = 0; i < customerCount; i++) {
+        if (customers[i].getName().equalsIgnoreCase(name)) {
+            System.out.println(customers[i]);
+            found = true;
+        }
+    }
+
+    if (!found) {
+        System.out.println("No customers found with this name.");
+    }
 }
     
 }
