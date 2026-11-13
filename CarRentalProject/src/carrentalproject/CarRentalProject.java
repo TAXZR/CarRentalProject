@@ -1,6 +1,7 @@
 package carrentalproject;
 
 import java.util.Scanner;
+import java.util.InputMismatchException;
 public class CarRentalProject {
     
     public static void main(String[] args) {
@@ -29,6 +30,9 @@ public class CarRentalProject {
                     "\n0. Exit." +
                     "\n\nEnter Your Choice:");
             
+            
+            try {
+                
             choice = input.nextInt();
             
             switch(choice){
@@ -59,10 +63,34 @@ public class CarRentalProject {
                         car = new LuxuryCar(carID,model,horsepower);}
                         else {System.out.println("Invalid Choice");
                         break;}
-                        agency.addCar(car);
+                        if(agency.addCar(car))
+                        {
+                            System.out.println("Car Added Successfully");
                         }
-                case 2:{ System.out.println("Register Customer Selected");break;}
-                case 3:{ System.out.println("Rent Car Selected");break;}
+                        else{System.out.println("Failed To Add Car");}break;
+                        }
+                case 2:{ input.nextLine();
+                         System.out.println("Register Customer Selected");
+                         System.out.println("\nEnter Customer ID:");
+                         String CustomerID = input.nextLine();
+                         System.out.println("\nEnter Customer Name:");
+                         String CustomerName = input.nextLine();
+                         System.out.println("\nEnter Customer Age:");
+                         int CustomerAge = input.nextInt();
+                         input.nextLine();
+                         System.out.println("\nEnter Customer Phone Number:");
+                         String CustomerPN = input.nextLine();
+                         Customer customer;
+                         customer = new Customer(CustomerID,CustomerName,CustomerAge,CustomerPN);
+                         if (agency.addCustomer(customer)) {
+                            System.out.println("Customer Registered Successfully!");
+                        } else {
+                            System.out.println("Failed To Register Customer!");
+                        }
+                        break;}
+                case 3:{ System.out.println("Rent Car Selected");
+                         
+                         break;}
                 case 4:{ System.out.println("Return Car Selected");break;}
                 case 5:{ System.out.println("Display All Cars Selected");break;}
                 case 6:{ System.out.println("Display All Customer Selected");break;}
@@ -77,7 +105,16 @@ public class CarRentalProject {
                 case 15:{ System.out.println("Save Data Selected");break;}
                 default:System.out.println("Invalid Choice");break;
             }
-            
+            }
+            catch(InputMismatchException e)
+                    {
+                    System.out.println("Invalid Input");
+                    input.nextLine();
+                    }   
+            catch(IllegalArgumentException e)
+            {
+                System.out.println("Invalid Data :" + e.getMessage());
+            }
         }
         
    
