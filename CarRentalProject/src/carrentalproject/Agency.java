@@ -47,7 +47,7 @@ public class Agency {
    // البحث عن العميل 
     public Customer searchCustomerByID (String id){
     for (Customer customers : customers) {
-        if (customers.getCustomerId().equals(id)){
+        if (customers.getCustomerID().equals(id)){
         return customers;
         }
    }
@@ -80,7 +80,7 @@ public class Agency {
         return false;
     }
 
-    if (searchCustomerByID(customer.getId()) != null) {
+    if (searchCustomerByID(customer.getCustomerID()) != null) {
         return false;
     }
 
