@@ -126,7 +126,7 @@ public class CarRentalProject {
                          break;}
                 case 7:{ System.out.println("Display All Rentals Selected");
                          System.out.println("\nDisplaying Rentals Now: ");
-                         agency.displayAllRentals();
+                         Rental.getTotalRentals();
                          break;}
                 case 8:{ input.nextLine();
                          System.out.println("Search Car By ID Selected");
