@@ -16,7 +16,9 @@ public class CarRentalProject {
         catch(IOException e){
                 System.out.println("File Error :" + e.getMessage());
             }
-        
+        catch(Exception e){
+                System.out.println("File Error :" + e.getMessage());
+            }
         while(choice != 0)
         {
             System.out.println("\n\"Welcome To Our Car Rental Company\"" + 
