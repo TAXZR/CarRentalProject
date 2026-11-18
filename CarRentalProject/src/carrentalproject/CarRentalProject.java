@@ -10,7 +10,7 @@ public class CarRentalProject {
         int choice = -1;
         Agency agency = new Agency(100);
         try {
-                agency.loadData("rentalData_backup.txt");
+                agency.loadData("rentalData.txt");
                 System.out.println("Saved Data Loaded Successfully");
         }
         catch(IOException e){
@@ -61,8 +61,8 @@ public class CarRentalProject {
                         Car car;
                         if (carType == 1) {
                         System.out.println("\nEnter Fuel Efficiency:");
-                        double fuelefficiency = input.nextDouble();
-                        car = new EconomyCar(carID,model,fuelefficiency);}
+                        double fuelEfficiency = input.nextDouble();
+                        car = new EconomyCar(carID,model,fuelEfficiency);}
                         else if (carType == 2) {
                         System.out.println("\nNote,Just Write \"True\" or \"False\".\nDoes it Support 4WD:");
                         boolean is4WD = input.nextBoolean();
@@ -82,16 +82,16 @@ public class CarRentalProject {
                 case 2:{ input.nextLine();
                          System.out.println("Register Customer Selected");
                          System.out.println("\nEnter Customer ID:");
-                         String CustomerID = input.nextLine();
+                         String customerID = input.nextLine();
                          System.out.println("\nEnter Customer Name:");
-                         String CustomerName = input.nextLine();
+                         String customerName = input.nextLine();
                          System.out.println("\nEnter Customer Age:");
-                         int CustomerAge = input.nextInt();
+                         int age = input.nextInt();
                          input.nextLine();
                          System.out.println("\nEnter Customer Phone Number:");
-                         String CustomerPN = input.nextLine();
+                         String phoneNumber = input.nextLine();
                          Customer customer;
-                         customer = new Customer(CustomerID,CustomerName,CustomerAge,CustomerPN);
+                         customer = new Customer(customerID,customerName,age,phoneNumber);
                          if (agency.addCustomer(customer)) {
                             System.out.println("Customer Registered Successfully!");
                         } else {
@@ -103,11 +103,11 @@ public class CarRentalProject {
                          System.out.println("\nEnter Car ID:");
                          String carID = input.nextLine();
                          System.out.println("\nEnter Customer ID:");
-                         String CustomerID = input.nextLine();
+                         String customerID = input.nextLine();
                          System.out.println("\nEnter The Days For Renting:");
-                         int Days = input.nextInt();
+                         int days = input.nextInt();
                          input.nextLine();
-                         Rental rental = agency.rentCar(carID, CustomerID, Days);
+                         Rental rental = agency.rentCar(carID, customerID, days);
                          System.out.println("Rental Created Successfully!");
                          System.out.println("Total Cost: " + rental.calculateCost());
                          break;}
@@ -165,12 +165,12 @@ public class CarRentalProject {
                 case 10:{ input.nextLine();
                          System.out.println("Search Customer By ID Selected");
                          System.out.println("\nEnter Customer ID:");
-                         String CustomerID = input.nextLine();
-                         Customer foundCustomer = agency.searchCustomerByID(CustomerID);
+                         String customerID = input.nextLine();
+                         Customer foundCustomer = agency.searchCustomerByID(customerID);
                          if (foundCustomer != null) {
                              System.out.println("Customer Found!");
                              System.out.println("Customer ID: " + foundCustomer.getCustomerID());
-                             System.out.println("Customer Name: " + foundCustomer.getName());
+                             System.out.println("Customer Name: " + foundCustomer.getCustomerName());
                              System.out.println("Customer Age: " + foundCustomer.getAge());
                              System.out.println("Customer Phone Number: " + foundCustomer.getPhoneNumber());
                             } 
@@ -181,15 +181,15 @@ public class CarRentalProject {
                 case 11:{ input.nextLine();
                          System.out.println("Search Customer By Name Selected");
                          System.out.println("\nEnter Customer Name: ");
-                         String CustomerName = input.nextLine();
-                         Customer[] foundCustomer = agency.searchCustomerByName(CustomerName);
-                         if (foundCustomer.length > 0) {
-                             for(Customer name : foundCustomer){
+                         String customerName = input.nextLine();
+                         Customer[] foundCustomers = agency.searchCustomerByName(customerName);
+                         if (foundCustomers.length > 0) {
+                             for(Customer customer : foundCustomers){
                                  System.out.println("Customer Found!");
-                                 System.out.println("Customer Name: " + name.getName());
-                                 System.out.println("Customer ID: " + name.getCustomerID());
-                                 System.out.println("Customer Age: " + name.getAge());
-                                 System.out.println("Customer Phone Number: " + name.getPhoneNumber());
+                                 System.out.println("Customer Name: " + customer.getCustomerName());
+                                 System.out.println("Customer ID: " + customer.getCustomerID());
+                                 System.out.println("Customer Age: " + customer.getAge());
+                                 System.out.println("Customer Phone Number: " + customer.getPhoneNumber());
                              }
                          }
                          else {
@@ -212,10 +212,10 @@ public class CarRentalProject {
                 case 13:{ input.nextLine();
                          System.out.println("Search Rental By Customer Name Selected");
                          System.out.println("\nPlease Enter The Customer Name For Rental: ");
-                         String CustomerName = input.nextLine();
-                         Rental[] rentals = agency.searchRentalByCustomerName(CustomerName);
-                         if(rentals.length > 0){
-                             for(Rental rental : rentals){
+                         String customerName = input.nextLine();
+                         Rental[] foundRentals = agency.searchRentalByCustomerName(customerName);
+                         if(foundRentals.length > 0){
+                             for(Rental rental : foundRentals){
                                  System.out.println(rental.toString());
                              }
                          }
@@ -227,9 +227,9 @@ public class CarRentalProject {
                          System.out.println("Search Rental By Car ID Selected");
                          System.out.println("\nPlease Enter The Car ID For Rental: ");
                          String carID = input.nextLine();
-                         Rental[] rentals = agency.searchRentalByCarID(carID);
-                         if(rentals.length > 0){
-                             for(Rental rental : rentals){
+                         Rental[] foundRentals = agency.searchRentalByCarID(carID);
+                         if(foundRentals.length > 0){
+                             for(Rental rental : foundRentals){
                                  System.out.println(rental.toString());
                              }
                          }
@@ -238,7 +238,7 @@ public class CarRentalProject {
                          }
                          break;}
                 case 15:{ System.out.println("Save Data Selected");
-                         agency.saveData("rentalData_backup.txt");
+                         agency.saveData("rentalData.txt");
                          System.out.println("Data Successfully Saved.");
                          break;}
                 default:System.out.println("Invalid Choice");break;
