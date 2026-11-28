@@ -2,13 +2,13 @@ package carrentalproject;
 
  public class Customer {
     private String customerID;
-    private String name;
+    private String customerName;
     private int age;
     private String phoneNumber;
 
-    public Customer(String customerId, String name, int age, String phoneNumber) {
-        setCustomerID(customerId);
-        setName(name);
+    public Customer(String customerID, String customerName, int age, String phoneNumber) {
+        setCustomerID(customerID);
+        setCustomerName(customerName);
         setAge(age);
         setPhoneNumber(phoneNumber);
     }
@@ -26,15 +26,15 @@ package carrentalproject;
             
     }
 
-    public String getName() {
-        return name;
+    public String getCustomerName() {
+        return customerName;
     }
 
-    public void setName(String name) {
-        if (name == null || name.trim().isEmpty() || !name.matches("[A-Za-z ]+")) {
+    public void setCustomerName(String customerName) {
+        if (customerName == null || customerName.trim().isEmpty() || !customerName.matches("[A-Za-z ]+")) {
             throw new IllegalArgumentException("Invalid Name");
         } else {
-            this.name = name;
+            this.customerName = customerName;
         }
     }
 
@@ -64,6 +64,6 @@ package carrentalproject;
 
     @Override
     public String toString() {
-        return ("ID: " + customerID + ", Name: " + name + ", Age: " + age + ", Phone: " + phoneNumber);
+        return ("ID: " + customerID + ", Name: " + customerName + ", Age: " + age + ", Phone: " + phoneNumber);
     }
 }

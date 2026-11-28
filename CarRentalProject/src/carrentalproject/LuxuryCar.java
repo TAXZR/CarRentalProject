@@ -6,17 +6,17 @@ public class LuxuryCar extends Car{
     public LuxuryCar(String carID, String model, int horsepower)
     {
         super(carID , model);
-        setHorsePower(horsepower);
+        setHorsepower(horsepower);
     }
     
-    public void setHorsePower(int horsepower)
+    public void setHorsepower(int horsepower)
     {
         if (horsepower <= 0) {
             throw new IllegalArgumentException("Invalid Horse Power Number.");
         }
         this.horsepower = horsepower;
     }
-    public int getHorsePower(){return horsepower;}
+    public int getHorsepower(){return horsepower;}
     
     @Override
     public double rentalCost()

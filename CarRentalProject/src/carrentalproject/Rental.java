@@ -1,12 +1,10 @@
 package carrentalproject;
 
 
-
-
 public class Rental {
 
     //المتغيرات
-    private int rentalId;
+    private int rentalID;
     private Car car;
     private Customer customer;
     private int days;
@@ -30,12 +28,12 @@ public class Rental {
         this.days = days;
         car.rent();
         totalRentals++;
-        this.rentalId = totalRentals;
+        this.rentalID = totalRentals;
     }
 
     //السيت و القيت
-    public int getRentalId() {
-        return rentalId;
+    public int getRentalID() {
+        return rentalID;
     }
 
     public int getDays() {
@@ -71,8 +69,8 @@ public class Rental {
     //للعرض
     @Override
     public String toString() {
-        return "Rental ID: " + rentalId
-                + ", Customer: " + customer.getName()
+        return "Rental ID: " + rentalID
+                + ", Customer: " + customer.getCustomerName()
                 + ", Car: " + car.getCarID()
                 + ", Days: " + days
                 + ", Cost: " + calculateCost();
@@ -80,7 +78,7 @@ public class Rental {
 
     //للحفظ في الملف
     public String toFileString() {
-        return rentalId + "," + car.getCarID() + "," + customer.getCustomerID() + "," + days;
+        return rentalID + "," + car.getCarID() + "," + customer.getCustomerID() + "," + days;
     }
 
     //دالة الستاتك
